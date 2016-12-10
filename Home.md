@@ -1,4 +1,4 @@
-****Chertsey Tiles: Predicting Words From the Tile Fragments 
+**Chertsey Tiles: Predicting Words From the Tile Fragments **
 
 The mid 13th century Chertsey tiles are remnants of a tile floor from the Chertsey Abbey in Surrey, England. The tiles, accompanied with images, recounted the stories from the Crusades, specifically King Richard I the Lionhearted leading the Third Crusade against Saladin. When King Henry VIII ordered the dissolution of the monasteries, however, the floor was destroyed, and the tile fragments dumped into a pile. Since their rediscovery in the 1850s, scholars have tried to pieced back together the tiles and understand what the text, and story, read. At Holy Cross, Dr. Amanda Luyster Professor in the Art History department is leading the effort to recreate the text and piece the tiles back together. When speaking with her about her work it became clear, however, that she was having a hard time predicting a word a certain fragment could be part of. She would look through a dictionary and select a word she thought made the most sense. There were many problems in this process though, as she was not using a dictionary specific to Medieval Latin words, able to find every possible word the fragment could be and was introducing a lot of biases into selecting the word. Using code, I hoped to remove some of the biases in word selection by presenting a list of possible words the fragment could be part of, using a word bank drawn from texts written at a similar time as the tiles were created and containing a similar set of vocabulary. 
 
@@ -132,10 +132,15 @@ I took advantage of the sliding function on scala that split every word into a c
 The results from running the script with the word fragments have been intriguing thus far. The analysis has worked better for some words compared to others. The fragments I have run using the code are in my repository, I will focus on four fragments here however to demonstrate the variety of results. The first is a tile that contains the fragment rica, with punctuation indicating it is at the beginning of a word. I ran the script with ^rica as the string and received these results, saved as resultsfor^rica.txt.       
 
 > Fullword possibilities: ^ricardus#,^ricardus#,^ricardum#,^ricardi#,^ricardus#,^ricardus#,^ricardi#,^ricardus#,^ricardo#,^ricardi#,^ricardus#,^ricardus#,^ricardi#,^ricardum#,^ricardi#,^ricardo#,^ricardo#,^ricardus#,^ricardum#,^ricardus#,^ricardo#,^ricardus#,^ricardus#,^ricardus#,^ricardus#,^ricardo#,^ricardo#,^ricardus#,^ricardi#,^ricardus#,^ricardus#,^ricardus#
+>
 > Number of full words containing s: 339
+
 > Testing ngram searching!
+
 > Searching for n-gram: ^rica
+
 > Number possible next ngrams: 32
+
 > (ricar,32)
 
 There was already a strong inclination that the fragment was the word ricardus, the Latin form of Richard, however there was no substantial evidence that it was not also a fragment from another word. For the word list I provided, so in the two texts I used to create the word list, all of the full words beginning with the letters rica were some form of ricardus. The next ngrams all have the letter r, meaning all the next possible letters are part of ricar. 
@@ -143,12 +148,57 @@ There was already a strong inclination that the fragment was the word ricardus, 
 When it this was repeated for fragment rex, the results were again intriguing. The obvious guess would be that rex was not a fragment rather one word and this was supported by the results of the script for the wordlist. 
 
 > Fullword possibilities: ^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^summumquesilentiumyrex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^perrexit#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rexanglomm#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^erexerant#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^direxit#,^rex#,^rex#,^rex#,^rex#,^rex#,^insurrexit#,^rex#,^rex#,^rex#,^erexerant#,^direxerunt#,^rex#,^rex#,^rex#,^rex#,^rex#,^rex#,^porrexerat#,^rex#,^direxerat#,^direxit#,^rex#,^direxerat#,^direxerat#,^direxit#,^direxisse#,^direxit#,^direxit#,^direxerunt#
+>
 > Number of full words containing s: 876
+
 > Testing ngram searching!
+
 > Searching for n-gram: rex
+
 > Number possible next ngrams: 127
+
 > (exe,8)
+
 > (exa,1)
+
 > (exi,8)
+
 > (ex#,110)
  
+For rex, in this word list, the highest frequency of the next ngram was ex#, meaning at the end of a word, thus referencing the word rex. The other words that there is some chance rex could be a part of are some form of direxerit, erexerant and perrexit. Again, results that support the theory of what word the fragment is a part of, yet also require that the other words that contain rex are considered. 
+
+The results for fragment gli were not expected but very obvious. The words that could contain that grouping of letters was mainly forms of anglia, or the Latin form of England. It is obvious that works, and potentially the tiles, discussing the Crusades from England's perspective would contain a large number of reference to the country, yet it had never been considered by Professor Luyster. The next highest frequency of use was negligo. The results are shown below. 
+
+> Fullword possibilities: ^anglia#,^angliae#,^angliae#,^anglicum#,^angliae#,^angliam#,^angliam#,^angliae#,^anglidb#,^angliae#,^angliae#,^angliae#,^angliae#,^anglia#,^anglis#,^anglise#,^anglis#,^angliae#,^angliae#,^angliae#,^angliae#,^anglias#,^angliae#,^angliam#,^anglise#,^anglia#,^angliae#,^angliam#,^angliae#,^angliam#,^angliam#,^angliae#,^gliam#,^angliam#,^anglise#,^angliam#,^angliam#,^angliam#,^anglia#,^anglica#,^anglica#,^anglis#,^angli#,^anglia#,^angliam#,^anglia#,^angliam#,^angliam#,^augliam#,^anglis#,^angligenas#,^angligenas#,^angliae#,^angliae#,^angliae#,^angli#,^negligenda#,^negligentes#,^anglia#,^negligere#,^negligens#,^negligere#,^negligentius#,^negligentius#,^negligentes#,^negligere#
+
+> Number of full words containing s: 678
+
+> Testing ngram searching!
+
+> Searching for n-gram: gli
+
+> Number possible next ngrams: 66
+
+> (lid,1)
+
+> (li#,2)
+
+> (lic,3)
+
+> (lis,7)
+
+> (lig,11)
+
+> (lia,42)
+
+The last example fragment, oria or onia, it is still unclear what the fragment says, shows the limitations of the ngram script and where it needs to be altered and updated. The fragment comes at the end of a word, and the results found a variety of words that both oria or onia could be. The results do not, however, count the number next possible n-grams as the fragment is the end of a word, and the code is written to only count the letters that come after the entered text not before. The results, while interesting are not exceptionally helpful as they do not show the different number of possibile following letters. 
+
+> Fullword possibilities: ^gloria#,^victoria#,^victoria#,^memoria#,^tictoria#,^diversoria#,^gloria#,^tyrehistoria#,^historia#,^gloria#,^victoria#,^victoria#,^victoria#,^memoria#,^memoria#,^tentoria#,^consolatoria#,^victoria#,^victoria#,^tentoria#,^memoria#,^victoria#,^historia#,^gloria#,^gloria#,^gloria#,^gloria#,^victoria#,^tentoria#,^tentoria#,^gloria#,^tentoria#,^tentoria#,^tentoria#,^victoria#,^victoria#,^victoria#,^victoria#,^memoria#,^victoria#,^victoria#,^victoria#,^mutatoria#,^gloria#,^victoria#,^historia#,^victoria#,^memoria#,^victoria#,^victoria#,^memoria#,^memoria#,^victoria#,^memoria#,^victoria#,^tentoria#,^diversoria#,^victoria#
+
+> Number of full words containing s: 623
+
+> Testing ngram searching!
+
+> Searching for n-gram: oria#
+
+> Number possible next ngrams: 0  
